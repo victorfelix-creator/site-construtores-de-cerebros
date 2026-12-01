@@ -347,6 +347,52 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
 .contato{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--espaco-8);align-items:start}
 @media (max-width:900px){.contato{grid-template-columns:1fr;gap:var(--espaco-6)}}
 
+/* Área restrita (demonstração) */
+.grade-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--espaco-5)}
+@media (max-width:820px){.grade-2{grid-template-columns:1fr}}
+.entrar-card{padding:var(--espaco-6);gap:var(--espaco-4)}
+.entrar-card .ico-grande{width:48px;height:48px;border-radius:var(--raio-md);display:grid;place-items:center;background:var(--cor-bg-brand-subtle);color:var(--cor-icon-brand)}
+.entrar-card .botao{justify-self:start}
+.topo-area{display:flex;justify-content:space-between;align-items:center;gap:var(--espaco-4);flex-wrap:wrap}
+.lista-q{display:grid;gap:var(--espaco-4);margin-top:var(--espaco-6);max-width:820px}
+.item-q{display:grid;grid-template-columns:1fr auto;gap:var(--espaco-4);align-items:center}
+@media (max-width:620px){.item-q{grid-template-columns:1fr}.item-q .botao{justify-self:start}}
+.item-q .info{display:grid;gap:var(--espaco-2)}
+.q-wrap{max-width:760px;display:grid;gap:var(--espaco-4)}
+.q-topo{display:flex;justify-content:space-between;align-items:center;gap:var(--espaco-3);flex-wrap:wrap}
+.progresso-q{height:10px;border-radius:var(--raio-full);background:var(--cor-bg-surface-muted);overflow:hidden}
+.progresso-q span{display:block;height:100%;background:var(--cor-bg-brand);border-radius:var(--raio-full);transition:width .3s}
+.q-card{padding:var(--espaco-7) var(--espaco-6);gap:var(--espaco-5)}
+@media (max-width:560px){.q-card{padding:var(--espaco-6) var(--espaco-5)}}
+.q-pergunta{font:800 32px/40px var(--f-titulo);text-wrap:balance}
+@media (max-width:560px){.q-pergunta{font-size:26px;line-height:34px}}
+.q-card .ouvir{justify-self:start}
+.opcoes{border:0;margin:0;padding:0;display:grid;gap:var(--espaco-3)}
+.opcao{display:flex;align-items:center;gap:var(--espaco-4);min-height:64px;padding:var(--espaco-3) var(--espaco-5);border:var(--borda-media) solid var(--cor-border-default);border-radius:var(--raio-lg);background:var(--cor-bg-surface);font:700 20px/26px var(--f-titulo);cursor:pointer}
+.opcao:hover{border-color:var(--cor-border-brand)}
+.opcao input{width:28px;height:28px;accent-color:var(--ouro-800);flex:none;margin:0}
+.opcao:has(input:checked){border-color:var(--cor-bg-strong);background:var(--cor-bg-brand-subtle)}
+.opcao:has(input:focus-visible){outline:var(--borda-media) solid var(--cor-border-focus);outline-offset:3px}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:var(--espaco-3);flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fim-q{display:grid;gap:var(--espaco-4);justify-items:start}
+.fim-q .selo{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--cor-bg-success-subtle);color:var(--salvia-500)}
+.painel-aba{display:grid;gap:var(--espaco-5)}
+.kpi{gap:var(--espaco-1)}
+.kpi b{font:800 40px/48px var(--f-titulo);font-variant-numeric:tabular-nums}
+.tarefas li{display:flex;gap:var(--espaco-3);align-items:flex-start;padding-block:var(--espaco-3);border-top:var(--borda-fina) solid var(--cor-border-default)}
+.tarefas li:first-child{border-top:0}
+.caixa-tabela{overflow-x:auto;background:var(--cor-bg-surface);border:var(--borda-fina) solid var(--cor-border-default);border-radius:var(--raio-lg)}
+.tabela{width:100%;border-collapse:collapse;font:400 15px/22px var(--f-corpo)}
+.tabela th,.tabela td{padding:var(--espaco-3) var(--espaco-4);border-bottom:var(--borda-fina) solid var(--cor-border-default);text-align:left;vertical-align:middle}
+.tabela thead th{font:700 14px/18px var(--f-titulo);color:var(--cor-text-secondary);background:var(--cor-bg-canvas)}
+.tabela tbody tr:last-child td,.tabela tbody tr:last-child th{border-bottom:0}
+.tabela td.c{text-align:center}
+.tabela input[type=checkbox]{width:22px;height:22px;accent-color:var(--salvia-500)}
+.barra-mini{display:grid;grid-template-columns:1fr 44px;gap:var(--espaco-2);align-items:center;min-width:140px}
+.barra-mini i{display:block;height:8px;border-radius:var(--raio-full);background:var(--cor-bg-surface-muted);overflow:hidden}
+.barra-mini i b{display:block;height:100%;background:var(--salvia-500);border-radius:var(--raio-full)}
+
 /* Rodapé */
 .rodape-site{background:var(--cor-bg-surface-muted);padding-block:var(--espaco-8) var(--espaco-6)}
 .rodape-site .colunas{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--espaco-6)}
@@ -381,6 +427,7 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
       <a href="#sobre" data-v="sobre">Sobre</a>
       <a href="#pesquisa" data-v="pesquisa">Pesquisa</a>
       <a href="#parceiros" data-v="parceiros">Parceiros</a>
+      <a class="botao botao--primario" href="#entrar" id="menu-entrar">Entrar</a>
     </nav>
   </div>
 </header>
@@ -706,6 +753,133 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
   </section>
 </div>
 
+<!-- ============ ÁREA RESTRITA (DEMONSTRAÇÃO) ============ -->
+<div class="view" data-view="entrar" hidden>
+  <header class="cab-pagina"><div class="wrap">
+    <span class="t-sobretitulo">Área restrita</span>
+    <h1 class="t-display">Entrar</h1>
+    <p class="t-corpo-g sec">Participantes respondem os questionários do programa. A equipe acompanha os grupos e os dados da pesquisa.</p>
+  </div></header>
+  <section class="secao branca" style="padding-top:var(--espaco-7)" aria-label="Formas de entrar">
+    <div class="wrap" style="display:grid;gap:var(--espaco-6)">
+      <div class="aviso aviso--atencao"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração</p><p class="t-corpo-p">Esta área mostra como o login vai funcionar. Nada do que você digitar é enviado ou guardado.</p></div></div>
+      <div class="grade-2">
+        <form class="card entrar-card" id="form-participante" novalidate>
+          <span class="ico-grande"><svg class="ico"><use href="#i-coracao"/></svg></span>
+          <h2 class="t-h2">Sou participante</h2>
+          <p class="t-corpo-m sec">Use o código de acesso que a equipe entregou no primeiro encontro.</p>
+          <div class="campo" id="campo-p-codigo"><label for="p-codigo">Código de acesso</label><input class="caixa" id="p-codigo" autocomplete="off" placeholder="Ex.: CC-0142"><span class="ajuda" id="p-codigo-ajuda">Na demonstração, qualquer código funciona.</span></div>
+          <div class="campo" id="campo-p-senha"><label for="p-senha">Senha de 4 números</label><input class="caixa" id="p-senha" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><span class="ajuda" id="p-senha-ajuda">Na demonstração, use 1234.</span></div>
+          <button class="botao botao--grande botao--primario" type="submit">Entrar<svg><use href="#i-seta"/></svg></button>
+        </form>
+        <form class="card entrar-card" id="form-equipe" novalidate>
+          <span class="ico-grande"><svg class="ico"><use href="#i-livro"/></svg></span>
+          <h2 class="t-h2">Sou da equipe</h2>
+          <p class="t-corpo-m sec">Entre com seu e-mail. Enviamos um código de acesso, sem senha para decorar.</p>
+          <div class="campo" id="campo-e-email"><label for="e-email">E-mail</label><input class="caixa" id="e-email" type="email" autocomplete="off" placeholder="nome@ufc.br"><span class="ajuda" id="e-email-ajuda">Só e-mails cadastrados pela coordenação conseguem entrar.</span></div>
+          <div class="campo" id="campo-e-codigo" hidden><label for="e-codigo">Código de 6 números</label><input class="caixa" id="e-codigo" inputmode="numeric" maxlength="6" autocomplete="off"><span class="ajuda" id="e-codigo-ajuda">Na demonstração, use 123456.</span></div>
+          <button class="botao botao--grande botao--secundario" type="submit" id="e-botao">Enviar código</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="participante" hidden>
+  <header class="cab-pagina"><div class="wrap">
+    <div class="topo-area"><span class="t-sobretitulo">Área do participante</span><button class="botao botao--texto" type="button" data-sair>Sair</button></div>
+    <h1 class="t-display">Olá! Que bom ter você aqui.</h1>
+    <p class="t-corpo-g sec">Estes são os seus questionários. Responda com calma: dá para parar e continuar depois.</p>
+  </div></header>
+  <section class="secao branca" style="padding-top:var(--espaco-7)" aria-label="Meus questionários">
+    <div class="wrap">
+      <div class="aviso aviso--atencao" style="max-width:820px"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração</p><p class="t-corpo-p">As perguntas são exemplos. Na versão real, elas vêm dos instrumentos aprovados pelo Comitê de Ética.</p></div></div>
+      <div class="lista-q" id="lista-q"></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="questionario" hidden>
+  <section class="secao" style="padding-top:var(--espaco-7)" aria-label="Questionário">
+    <div class="wrap q-wrap">
+      <div class="q-topo"><a class="botao botao--texto" href="#participante">Voltar aos questionários</a><span class="t-rotulo-m sec" id="q-contagem"></span></div>
+      <div class="progresso-q" role="progressbar" aria-label="Progresso do questionário" id="q-progresso"><span id="q-barra"></span></div>
+      <div class="card q-card" id="q-card"></div>
+      <p class="t-legenda sec" id="q-nota"></p>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="equipe" hidden>
+  <header class="cab-pagina"><div class="wrap">
+    <div class="topo-area"><span class="t-sobretitulo">Área da equipe</span><button class="botao botao--texto" type="button" data-sair>Sair</button></div>
+    <h1 class="t-display">Bom dia, equipe</h1>
+    <p class="t-corpo-g sec">Perfil: <strong>Assistente de pesquisa</strong>. Você vê os grupos, a presença e a coleta. Os nomes das famílias ficam só com a coordenação.</p>
+  </div></header>
+  <section class="secao branca" style="padding-top:var(--espaco-7)" aria-label="Painel da equipe">
+    <div class="wrap" style="display:grid;gap:var(--espaco-5)">
+      <div class="aviso aviso--atencao"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração com dados fictícios</p><p class="t-corpo-p">Códigos, números e tarefas são inventados para mostrar como a área funcionaria.</p></div></div>
+      <div class="abas" role="tablist" aria-label="Seções da área da equipe" style="margin-bottom:0">
+        <button class="aba" type="button" role="tab" data-aba="resumo" aria-pressed="true">Resumo</button>
+        <button class="aba" type="button" role="tab" data-aba="presenca" aria-pressed="false">Presença</button>
+        <button class="aba" type="button" role="tab" data-aba="coleta" aria-pressed="false">Coleta</button>
+        <button class="aba" type="button" role="tab" data-aba="dados" aria-pressed="false">Dados</button>
+        <button class="aba" type="button" role="tab" data-aba="pessoas" aria-pressed="false">Pessoas e acessos</button>
+      </div>
+
+      <div class="painel-aba" data-painel="resumo">
+        <div class="grade-4">
+          <div class="card kpi"><span class="t-rotulo-m sec">Grupos ativos</span><b>3</b><span class="t-legenda sec">Fortaleza, Caucaia e Missão Velha</span></div>
+          <div class="card kpi"><span class="t-rotulo-m sec">Próximo encontro</span><b>6</b><span class="t-legenda sec">Grupo A · quinta, 14h</span></div>
+          <div class="card kpi"><span class="t-rotulo-m sec">Questionários pendentes</span><b>27</b><span class="t-legenda sec">de 41 participantes</span></div>
+          <div class="card kpi"><span class="t-rotulo-m sec">Faltaram 2 seguidas</span><b>3</b><span class="t-legenda sec">vale uma ligação</span></div>
+        </div>
+        <div class="card">
+          <h2 class="t-h3">Tarefas da semana</h2>
+          <ul class="tarefas t-corpo-m">
+            <li><svg class="ico ico-18"><use href="#i-calendario"/></svg><span>Encontro 6 do Grupo A: levar o material de "Apoiando as crianças pequenas".</span></li>
+            <li><svg class="ico ico-18"><use href="#i-conversa"/></svg><span>Ligar para P-0143, P-0147 e P-0151, que faltaram dois encontros seguidos.</span></li>
+            <li><svg class="ico ico-18"><use href="#i-livro"/></svg><span>Grupo B termina na semana que vem: lembrar as famílias de responder o questionário final.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="painel-aba" data-painel="presenca" hidden>
+        <div class="topo-area"><h2 class="t-h3">Presença · Grupo A, Fortaleza</h2><span class="t-legenda sec">Marque quem veio. Encontros futuros ficam bloqueados.</span></div>
+        <div class="caixa-tabela"><table class="tabela" id="tabela-presenca"></table></div>
+        <p class="t-legenda sec">As famílias aparecem por código. O cadastro com nomes fica só com a coordenação.</p>
+      </div>
+
+      <div class="painel-aba" data-painel="coleta" hidden>
+        <h2 class="t-h3">Questionários respondidos · Grupo A</h2>
+        <div class="caixa-tabela"><table class="tabela" id="tabela-coleta"></table></div>
+      </div>
+
+      <div class="painel-aba" data-painel="dados" hidden>
+        <div class="grade-3">
+          <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-livro"/></svg><h2 class="t-h4">Painel de acompanhamento</h2><p class="t-corpo-p sec">Participação, linguagem, conhecimento parental e ambiente familiar, com filtros por grupo e território.</p><button class="botao botao--contorno" type="button" disabled>Abrir painel</button></div>
+          <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-check"/></svg><h2 class="t-h4">Exportar respostas</h2><p class="t-corpo-p sec">Planilha (CSV) só com códigos, sem nomes, para análise no R ou no Excel.</p><button class="botao botao--contorno" type="button" disabled>Baixar planilha</button></div>
+          <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-calendario"/></svg><h2 class="t-h4">Cópia de segurança</h2><p class="t-corpo-p sec">Feita automaticamente todos os dias. A última foi hoje, às 3h.</p></div>
+        </div>
+        <p class="t-legenda sec">Na demonstração, os botões ficam desativados.</p>
+      </div>
+
+      <div class="painel-aba" data-painel="pessoas" hidden>
+        <h2 class="t-h3">Quem vê o quê</h2>
+        <div class="caixa-tabela"><table class="tabela">
+          <thead><tr><th scope="col">Perfil</th><th scope="col">Vê</th><th scope="col">Pode</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Coordenação</th><td>Tudo, inclusive o cadastro com nomes</td><td>Cadastrar famílias e liberar acessos da equipe</td></tr>
+            <tr><th scope="row">Pesquisadores</th><td>Painel e respostas sem nomes</td><td>Exportar dados para análise</td></tr>
+            <tr><th scope="row">Assistentes de pesquisa</th><td>Grupos, presença, coleta e painel</td><td>Registrar presença e acompanhar quem falta responder</td></tr>
+            <tr><th scope="row">Facilitadores e auxiliares</th><td>Só os próprios grupos</td><td>Registrar presença</td></tr>
+          </tbody>
+        </table></div>
+        <p class="t-legenda sec">O acesso da equipe usa e-mail e código. No plano gratuito do Cloudflare Access, cabem até 50 pessoas.</p>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer class="rodape-site">
@@ -793,10 +967,134 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
   mb.addEventListener('click',function(){var o=menu.classList.toggle('aberto');mb.setAttribute('aria-expanded',String(o))});
   menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('aberto');mb.setAttribute('aria-expanded','false')}});
 
+  // ===== Área restrita: demonstração. Nada é enviado nem guardado fora deste navegador. =====
+  var sessao={participante:false,equipe:false};
+  try{var ss=JSON.parse(sessionStorage.getItem('ccc-demo')||'{}');sessao.participante=!!ss.p;sessao.equipe=!!ss.e;}catch(e){}
+  function salvaSessao(){try{sessionStorage.setItem('ccc-demo',JSON.stringify({p:sessao.participante,e:sessao.equipe}));}catch(e){}}
+  var ESC_CONC=['Concordo','Discordo','Não sei'], ESC_FREQ=['Nunca','Às vezes','Quase sempre','Sempre'];
+  var QUESTS=[
+    {id:'familia',titulo:'Sobre você e sua família',inst:'questionário socioeconômico',status:'feito',escala:[],perguntas:new Array(12)},
+    {id:'conhecimento',titulo:'O que você sabe sobre o desenvolvimento das crianças',inst:'KIDI e APKAS',status:'pendente',escala:ESC_CONC,perguntas:[
+      'Os bebês aprendem com as conversas mesmo antes de começar a falar.',
+      'Ler livros só faz sentido quando a criança já sabe ler.',
+      'Responder aos sons do bebê ajuda ele a aprender a falar.',
+      'Crianças pequenas aprendem brincando.',
+      'Conversar sobre o que aconteceu ontem ajuda a criança a desenvolver a linguagem.',
+      'Birra é sempre sinal de criança mal-educada.',
+      'Contar os pratos na mesa com a criança já é matemática.',
+      'O cérebro se desenvolve mais rápido nos primeiros anos de vida.']},
+    {id:'rotina',titulo:'A rotina com a criança',inst:'PAFAS e Inventário HOME',status:'pendente',escala:ESC_FREQ,perguntas:[
+      'Converso com a criança enquanto faço as tarefas de casa.',
+      'Leio ou conto histórias para a criança.',
+      'Quando a criança aponta para algo, digo o nome e converso sobre aquilo.',
+      'Aviso a criança o que vai acontecer depois, como banho, comida ou sono.',
+      'Brinco no chão com a criança.',
+      'Quando a criança está com raiva ou triste, ajudo a dar nome ao que ela sente.']},
+    {id:'final',titulo:'Como foi o grupo para você',inst:'avaliação de satisfação',status:'bloqueado',escala:[],perguntas:new Array(6)}
+  ];
+  var qAtual=null, qIdx=0, respostas={};
+  var lista=document.getElementById('lista-q'), qCard=document.getElementById('q-card'), qCont=document.getElementById('q-contagem'), qBarra=document.getElementById('q-barra'), qProg=document.getElementById('q-progresso'), qNota=document.getElementById('q-nota');
+  var SVG_SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  function minutos(n){return Math.max(2,Math.round(n*0.5));}
+  function listaQ(){
+    lista.innerHTML=QUESTS.map(function(q){
+      var n=q.perguntas.length, feitas=(respostas[q.id]||[]).filter(function(x){return x!=null}).length;
+      var tag=q.status==='feito'?'<span class="tag tag--salvia">Respondido</span>':q.status==='bloqueado'?'<span class="tag tag--areia">Libera no encontro 11</span>':(feitas?'<span class="tag tag--ouro">Em andamento · '+feitas+' de '+n+'</span>':'<span class="tag tag--ouro">Para responder</span>');
+      var acao=q.status==='pendente'?'<a class="botao botao--primario" href="#questionario" data-q="'+q.id+'">'+(feitas?'Continuar':'Responder')+'<svg><use href="#i-seta"/></svg></a>':'';
+      return '<article class="card item-q"><div class="info"><div>'+tag+'</div><h2 class="t-h3">'+esc(q.titulo)+'</h2><p class="t-corpo-p sec">'+n+' perguntas · cerca de '+minutos(n)+' minutos</p></div>'+acao+'</article>';
+    }).join('');
+  }
+  lista.addEventListener('click',function(e){var a=e.target.closest('[data-q]');if(!a)return;qAtual=QUESTS.filter(function(q){return q.id===a.dataset.q})[0];var r=respostas[qAtual.id]||[];qIdx=0;while(qIdx<r.length&&r[qIdx]!=null)qIdx++;if(qIdx>=qAtual.perguntas.length)qIdx=0;});
+  function falar(texto){try{if(!('speechSynthesis' in window))return false;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(texto);u.lang='pt-BR';u.rate=0.9;window.speechSynthesis.speak(u);return true;}catch(e){return false;}}
+  function mostraPergunta(){
+    var q=qAtual,n=q.perguntas.length;
+    if(qIdx>=n){fimQ();return;}
+    var sel=(respostas[q.id]||[])[qIdx];
+    qCont.textContent='Pergunta '+(qIdx+1)+' de '+n;
+    qBarra.style.width=Math.round(qIdx/n*100)+'%';qProg.setAttribute('aria-valuenow',String(Math.round(qIdx/n*100)));
+    qCard.innerHTML='<p class="t-sobretitulo">'+esc(q.titulo)+'</p>'+
+      '<h1 class="q-pergunta" id="q-pergunta" tabindex="-1">'+esc(q.perguntas[qIdx])+'</h1>'+
+      '<button class="botao botao--contorno ouvir" type="button" id="q-ouvir">'+SVG_SOM+'Ouvir a pergunta</button>'+
+      '<fieldset class="opcoes"><legend class="sr">Escolha uma resposta</legend>'+q.escala.map(function(op,i){return '<label class="opcao"><input type="radio" name="resposta" value="'+i+'"'+(sel===i?' checked':'')+'><span>'+esc(op)+'</span></label>';}).join('')+'</fieldset>'+
+      '<p class="t-corpo-p" id="q-aviso" role="alert" style="color:var(--cor-text-danger)" hidden>Escolha uma resposta para continuar.</p>'+
+      '<div class="q-nav"><button class="botao botao--texto" type="button" id="q-voltar"'+(qIdx===0?' disabled':'')+'>Voltar</button><button class="botao botao--grande botao--primario" type="button" id="q-proxima">'+(qIdx===n-1?'Enviar respostas':'Próxima')+'<svg><use href="#i-seta"/></svg></button></div>';
+    qNota.textContent='Pergunta de exemplo, inspirada no '+q.inst+'. Na versão real, as perguntas vêm do instrumento validado.';
+    var h=document.getElementById('q-pergunta');if(h)h.focus({preventScroll:true});
+  }
+  function fimQ(){
+    qAtual.status='feito';qBarra.style.width='100%';qProg.setAttribute('aria-valuenow','100');qCont.textContent='Concluído';
+    qCard.innerHTML='<div class="fim-q"><span class="selo"><svg class="ico" style="width:40px;height:40px;color:inherit"><use href="#i-check"/></svg></span><h1 class="q-pergunta" id="q-pergunta" tabindex="-1">Obrigada por responder!</h1><p class="t-corpo-g sec">Suas respostas vão ajudar a equipe a melhorar os encontros. Na demonstração, nada foi enviado.</p><a class="botao botao--grande botao--primario" href="#participante">Voltar aos questionários</a></div>';
+    qNota.textContent='';var h=document.getElementById('q-pergunta');if(h)h.focus({preventScroll:true});
+  }
+  qCard.addEventListener('click',function(e){
+    if(!qAtual)return;
+    if(e.target.closest('#q-ouvir')){var b=e.target.closest('#q-ouvir');if(!falar(qAtual.perguntas[qIdx]+'. As opções são: '+qAtual.escala.join(', ')+'.')){b.disabled=true;b.lastChild.textContent='Áudio indisponível neste navegador';}return;}
+    if(e.target.closest('#q-voltar')){if(qIdx>0){qIdx--;mostraPergunta();}return;}
+    if(e.target.closest('#q-proxima')){
+      var marcado=qCard.querySelector('input[name="resposta"]:checked');
+      if(!marcado){document.getElementById('q-aviso').hidden=false;return;}
+      (respostas[qAtual.id]=respostas[qAtual.id]||[])[qIdx]=Number(marcado.value);
+      qIdx++;mostraPergunta();
+    }
+  });
+  function ir(h){if(location.hash==='#'+h){rota();}else{location.hash=h;}}
+  function erroCampo(id,msg,padrao){var c=document.getElementById('campo-'+id),a=document.getElementById(id+'-ajuda');c.classList.toggle('erro',!!msg);a.textContent=msg||padrao;}
+  document.getElementById('form-participante').addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    var cod=document.getElementById('p-codigo').value.trim(), sen=document.getElementById('p-senha').value.trim();
+    if(!cod){erroCampo('p-codigo','Digite o código que a equipe entregou.');ok=false;}else erroCampo('p-codigo','','Na demonstração, qualquer código funciona.');
+    if(!/^\d{4}$/.test(sen)){erroCampo('p-senha','A senha tem 4 números. Na demonstração, use 1234.');ok=false;}else erroCampo('p-senha','','Na demonstração, use 1234.');
+    if(ok){sessao.participante=true;salvaSessao();ir('participante');}
+  });
+  var etapaEquipe=1;
+  document.getElementById('form-equipe').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(etapaEquipe===1){
+      var em=document.getElementById('e-email').value.trim();
+      if(!/^\S+@\S+\.\S+$/.test(em)){erroCampo('e-email','Digite um e-mail válido, como nome@ufc.br.');return;}
+      erroCampo('e-email','','Código enviado para '+em+'. Na demonstração, nada foi enviado.');
+      document.getElementById('campo-e-codigo').hidden=false;document.getElementById('e-botao').textContent='Entrar';etapaEquipe=2;document.getElementById('e-codigo').focus();return;
+    }
+    if(document.getElementById('e-codigo').value.trim()!=='123456'){erroCampo('e-codigo','Código incorreto. Na demonstração, use 123456.');return;}
+    erroCampo('e-codigo','','Na demonstração, use 123456.');sessao.equipe=true;salvaSessao();ir('equipe');
+  });
+  document.addEventListener('click',function(e){if(e.target.closest('[data-sair]')){sessao.participante=false;sessao.equipe=false;salvaSessao();etapaEquipe=1;document.getElementById('campo-e-codigo').hidden=true;document.getElementById('e-botao').textContent='Enviar código';ir('entrar');}});
+  // Abas da área da equipe
+  document.querySelectorAll('[data-aba]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-aba]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('[data-painel]').forEach(function(p){p.hidden=p.dataset.painel!==b.dataset.aba;});
+  });});
+  // Presença (fictícia)
+  var PRES=['11111','11101','11111','10110','11111','01100','11011','11111'];
+  var tp=document.getElementById('tabela-presenca'), hEnc='';
+  for(var en=1;en<=11;en++)hEnc+='<th scope="col" class="c">'+en+'</th>';
+  tp.innerHTML='<thead><tr><th scope="col">Família</th>'+hEnc+'<th scope="col" class="c">Total</th></tr></thead><tbody>'+PRES.map(function(p,i){
+    var cod='P-0'+(141+i), cel='';
+    for(var k=1;k<=11;k++){var feito=k<=5, marcado=feito&&p[k-1]==='1';cel+='<td class="c"><input type="checkbox" aria-label="'+cod+', encontro '+k+'"'+(marcado?' checked':'')+(k>6?' disabled':'')+'></td>';}
+    return '<tr><th scope="row">'+cod+'</th>'+cel+'<td class="c total"></td></tr>';
+  }).join('')+'</tbody>';
+  function totais(){tp.querySelectorAll('tbody tr').forEach(function(tr){tr.querySelector('.total').textContent=tr.querySelectorAll('input:checked').length+' de 6';});}
+  tp.addEventListener('change',totais);totais();
+  // Coleta (fictícia), com escore calculado automaticamente
+  var COL=[['Sobre você e sua família','Socioeconômico',100,null,'Não tem escore',0],['O que você sabe sobre o desenvolvimento','KIDI',95,null,'58% de acertos',2],['A rotina com a criança','PAFAS',90,null,'24 pontos (quanto menor, melhor)',4],['Alimentação da família','EBIA',100,null,'34% com insegurança leve',0]];
+  document.getElementById('tabela-coleta').innerHTML='<thead><tr><th scope="col">Questionário</th><th scope="col">Antes (T0)</th><th scope="col">Depois (T1)</th><th scope="col">Escore calculado automaticamente</th><th scope="col" class="c">Faltam</th></tr></thead><tbody>'+COL.map(function(c){
+    return '<tr><th scope="row">'+esc(c[0])+'<br><span class="t-legenda sec">'+esc(c[1])+'</span></th><td><div class="barra-mini"><i><b style="width:'+c[2]+'%"></b></i><span class="t-legenda">'+c[2]+'%</span></div></td><td><span class="t-legenda sec">Libera no encontro 11</span></td><td>'+esc(c[4])+'</td><td class="c">'+c[5]+'</td></tr>';
+  }).join('')+'</tbody>';
+
   // Páginas (rota pelo #)
   var views=[].slice.call(document.querySelectorAll('.view'));
   var nomes=views.map(function(v){return v.dataset.view});
   function rota(){var h=(location.hash||'').slice(1)||'inicio'; if(nomes.indexOf(h)<0)h='inicio';
+    if((h==='participante'||h==='questionario')&&!sessao.participante)h='entrar';
+    if(h==='questionario'&&!qAtual)h='participante';
+    if(h==='equipe'&&!sessao.equipe)h='entrar';
+    if('#'+h!==location.hash&&h!=='inicio'){try{history.replaceState(null,'','#'+h);}catch(e){}}
+    if(h==='participante')listaQ();
+    if(h==='questionario')mostraPergunta();
+    var me=document.getElementById('menu-entrar');
+    if(sessao.equipe){me.textContent='Área da equipe';me.setAttribute('href','#equipe');}
+    else if(sessao.participante){me.textContent='Meus questionários';me.setAttribute('href','#participante');}
+    else{me.textContent='Entrar';me.setAttribute('href','#entrar');}
     views.forEach(function(v){v.hidden=v.dataset.view!==h});
     document.querySelectorAll('.menu a[data-v]').forEach(function(a){if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     window.scrollTo(0,0)}
