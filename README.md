@@ -14,14 +14,12 @@ e acesse http://localhost:8765. A página de parceiros fica em `#parceiros`.
 
 ## O que tem
 
-Um arquivo, seis páginas (trocadas pelo `#` do endereço):
+Um arquivo, quatro páginas (trocadas pelo `#` do endereço):
 
-- `#inicio`: página curta no modelo do ParentData. Apresentação, 4 dicas em destaque e temas mais buscados, como funciona (componentes Progresso e Card de encontro), números com fonte, citação, quem apoia, chamada para municípios e perguntas frequentes.
-- `#sobre`: para quem, onde e como, teoria da mudança, os 11 encontros, história e equipe.
-- `#familias`: 12 dicas filtráveis por fase, glossário com busca e cadastro para dica semanal.
-- `#pesquisa`: estudos do CAEN/UFC e materiais do projeto.
-- `#parceiros`: parceiros agrupados por tipo, no modelo do The Human Project.
-- `#apoie`: etapas de implantação e formulário de contato.
+- `#inicio`: apresentação, os dois módulos (Gestação e Primeira infância), como funciona (componentes Progresso e Card de encontro), números com fonte, citação, quem apoia e perguntas frequentes.
+- `#sobre`: para quem, onde e como, teoria da mudança, os encontros dos dois módulos, linha do tempo curva (2020 a 2026, com os 9 grupos) e equipe.
+- `#pesquisa`: estudos do CAEN/UFC, projetos de pesquisa e materiais.
+- `#parceiros`: IPREDE como parceiro institucional, universidades, fomento e territórios.
 
 O visual segue o design system do Figma: as variáveis CSS têm os mesmos nomes das variáveis do Figma (`--cor-bg-canvas`, `--espaco-4`, `--raio-lg`...), os estilos de texto são as classes `.t-*` e os componentes são `.botao`, `.tag`, `.card`, `.encontro`, `.passo`, `.aviso` e `.campo`. Tema único, claro, como no design system.
 
