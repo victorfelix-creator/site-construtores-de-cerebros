@@ -379,6 +379,35 @@ textarea.caixa{height:120px;padding:12px 16px;resize:vertical}
 .fim-q{display:grid;gap:var(--espaco-4);justify-items:start}
 .fim-q .selo{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--cor-bg-success-subtle);color:var(--salvia-500)}
 .painel-aba{display:grid;gap:var(--espaco-5)}
+/* Painel de acompanhamento */
+.dash{display:grid;gap:var(--espaco-7)}
+.dash-filtros{display:flex;flex-wrap:wrap;gap:var(--espaco-3);align-items:flex-end}
+.dash-filtros .campo .caixa{height:40px;padding:0 var(--espaco-3);font-size:15px;min-width:150px}
+.dash-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--espaco-4)}
+.dash-sec{display:grid;gap:var(--espaco-4)}
+.dash-sec .topo-sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--espaco-3)}
+.span-2{grid-column:span 2}
+@media (max-width:820px){.span-2{grid-column:auto}}
+.d-trilho{height:12px;border-radius:var(--raio-full);background:var(--cor-bg-surface-muted);overflow:hidden}
+.d-trilho.alto{height:16px}
+.d-barra{height:100%;border-radius:var(--raio-full);background:var(--ouro-700)}
+.s-t0{background:var(--ceu-500)}.s-t1{background:var(--ouro-700)}.s-ok{background:var(--salvia-500)}
+.d-colunas{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:var(--borda-fina) solid var(--cor-border-default);padding-top:24px}
+.d-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font:600 12px/16px var(--f-corpo)}
+.d-col i{display:block;width:100%;max-width:32px;background:var(--ouro-700);border-radius:4px 4px 0 0}
+.d-rotulos{display:flex;gap:6px}.d-rotulos span{flex:1;text-align:center}
+.d-linha{display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:10px}
+.d-linha .v{text-align:right;font:700 14px/18px var(--f-titulo);font-variant-numeric:tabular-nums}
+.d-grupo{display:grid;grid-template-columns:80px 1fr;gap:var(--espaco-3);align-items:center}
+.d-num{font:800 40px/48px var(--f-titulo);font-variant-numeric:tabular-nums;color:var(--cor-text-primary)}
+.d-ad{display:flex;align-items:flex-end;gap:var(--espaco-4)}
+.d-ad>div{display:grid}
+.d-leg{display:flex;flex-wrap:wrap;gap:var(--espaco-4)}
+.d-leg span,.d-sw{display:inline-flex;align-items:center;gap:6px}
+.d-leg i,.d-sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dash.so-t0 .r-t1,.dash.so-t1 .r-t0,.dash.so-t0 .r-ambos,.dash.so-t1 .r-ambos{display:none}
+[data-dica]{cursor:default}
+.d-dica{position:fixed;z-index:60;pointer-events:none;background:var(--cor-text-primary);color:var(--areia-0);padding:6px 10px;border-radius:var(--raio-sm,8px);font:600 13px/18px var(--f-corpo);max-width:260px;box-shadow:var(--sombra-suave)}
 .kpi{gap:var(--espaco-1)}
 .kpi b{font:800 40px/48px var(--f-titulo);font-variant-numeric:tabular-nums}
 .tarefas li{display:flex;gap:var(--espaco-3);align-items:flex-start;padding-block:var(--espaco-3);border-top:var(--borda-fina) solid var(--cor-border-default)}
@@ -815,20 +844,35 @@ textarea.caixa{height:120px;padding:12px 16px;resize:vertical}
   <header class="cab-pagina"><div class="wrap">
     <div class="topo-area"><span class="t-sobretitulo">Área da equipe</span><button class="botao botao--texto" type="button" data-sair>Sair</button></div>
     <h1 class="t-display">Bom dia, equipe</h1>
-    <p class="t-corpo-g sec">Perfil: <strong>Assistente de pesquisa</strong>. Você vê os grupos, a presença e a coleta. Os nomes das famílias ficam só com a coordenação.</p>
+    <p class="t-corpo-g sec">Perfil: <strong>Assistente de pesquisa</strong>. Você vê o painel, os grupos, a presença e a coleta. Os nomes das famílias ficam só com a coordenação.</p>
   </div></header>
   <section class="secao branca" style="padding-top:var(--espaco-7)" aria-label="Painel da equipe">
     <div class="wrap" style="display:grid;gap:var(--espaco-5)">
       <div class="aviso aviso--atencao"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração com dados fictícios</p><p class="t-corpo-p">Códigos, números e tarefas são inventados para mostrar como a área funcionaria.</p></div></div>
       <div class="abas" role="tablist" aria-label="Seções da área da equipe" style="margin-bottom:0">
-        <button class="aba" type="button" role="tab" data-aba="resumo" aria-pressed="true">Resumo</button>
+        <button class="aba" type="button" role="tab" data-aba="painel" aria-pressed="true">Painel</button>
+        <button class="aba" type="button" role="tab" data-aba="resumo" aria-pressed="false">Resumo</button>
         <button class="aba" type="button" role="tab" data-aba="presenca" aria-pressed="false">Presença</button>
         <button class="aba" type="button" role="tab" data-aba="coleta" aria-pressed="false">Coleta</button>
         <button class="aba" type="button" role="tab" data-aba="dados" aria-pressed="false">Dados</button>
         <button class="aba" type="button" role="tab" data-aba="pessoas" aria-pressed="false">Pessoas e acessos</button>
       </div>
 
-      <div class="painel-aba" data-painel="resumo">
+      <div class="painel-aba" data-painel="painel">
+        <div class="dash" id="dash">
+          <div class="dash-filtros" aria-label="Filtros do painel">
+            <div class="campo"><label for="f-mod">Módulo</label><select class="caixa" id="f-mod"><option value="pi">Primeira infância</option><option value="ges">Gestação</option></select></div>
+            <div class="campo"><label for="f-ano">Ano</label><select class="caixa" id="f-ano"><option>2026</option><option selected>2025</option><option>2024</option></select></div>
+            <div class="campo"><label for="f-ter">Território</label><select class="caixa" id="f-ter"><option value="todos">Todos</option><option value="for">Fortaleza</option><option value="cau">Caucaia</option><option value="mis">Missão Velha</option></select></div>
+            <div class="campo"><label for="f-grp">Grupo</label><select class="caixa" id="f-grp"><option value="todos">Todos os grupos</option><option>Grupo A</option><option>Grupo B</option><option>Grupo C</option><option>Grupo D</option></select></div>
+            <div class="campo"><label for="f-mom">Momento da coleta</label><select class="caixa" id="f-mom"><option value="ambos">Antes e depois</option><option value="t0">Só antes (T0)</option><option value="t1">Só depois (T1)</option></select></div>
+          </div>
+          <div id="dash-conteudo" style="display:grid;gap:var(--espaco-7)"></div>
+          <p class="t-legenda sec">Dados fictícios. A estrutura segue os instrumentos do projeto CNPq Universal 2026 e a planilha de grupos. O painel real mostra só dados agregados, sem nomes.</p>
+        </div>
+      </div>
+
+      <div class="painel-aba" data-painel="resumo" hidden>
         <div class="grade-4">
           <div class="card kpi"><span class="t-rotulo-m sec">Grupos ativos</span><b>3</b><span class="t-legenda sec">Fortaleza, Caucaia e Missão Velha</span></div>
           <div class="card kpi"><span class="t-rotulo-m sec">Próximo encontro</span><b>6</b><span class="t-legenda sec">Grupo A · quinta, 14h</span></div>
@@ -858,11 +902,11 @@ textarea.caixa{height:120px;padding:12px 16px;resize:vertical}
 
       <div class="painel-aba" data-painel="dados" hidden>
         <div class="grade-3">
-          <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-livro"/></svg><h2 class="t-h4">Painel de acompanhamento</h2><p class="t-corpo-p sec">Participação, linguagem, conhecimento parental e ambiente familiar, com filtros por grupo e território.</p><button class="botao botao--contorno" type="button" disabled>Abrir painel</button></div>
+          <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-livro"/></svg><h2 class="t-h4">Painel de acompanhamento</h2><p class="t-corpo-p sec">Participação, linguagem, conhecimento parental e ambiente familiar, com filtros por grupo e território.</p><button class="botao botao--contorno" type="button" data-ir-aba="painel">Abrir painel</button></div>
           <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-check"/></svg><h2 class="t-h4">Exportar respostas</h2><p class="t-corpo-p sec">Planilha (CSV) só com códigos, sem nomes, para análise no R ou no Excel.</p><button class="botao botao--contorno" type="button" disabled>Baixar planilha</button></div>
           <div class="card"><svg class="ico" style="color:var(--cor-icon-brand)"><use href="#i-calendario"/></svg><h2 class="t-h4">Cópia de segurança</h2><p class="t-corpo-p sec">Feita automaticamente todos os dias. A última foi hoje, às 3h.</p></div>
         </div>
-        <p class="t-legenda sec">Na demonstração, os botões ficam desativados.</p>
+        <p class="t-legenda sec">Na demonstração, só o botão do painel funciona.</p>
       </div>
 
       <div class="painel-aba" data-painel="pessoas" hidden>
@@ -1062,6 +1106,81 @@ textarea.caixa{height:120px;padding:12px 16px;resize:vertical}
     document.querySelectorAll('[data-aba]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
     document.querySelectorAll('[data-painel]').forEach(function(p){p.hidden=p.dataset.painel!==b.dataset.aba;});
   });});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-ir-aba]');if(!b)return;var a=document.querySelector('[data-aba="'+b.dataset.irAba+'"]');if(a){a.click();a.focus();window.scrollTo(0,0);}});
+
+  // Painel de acompanhamento (dados fictícios; os de 2025, todos os territórios, são os do painel aprovado)
+  (function(){
+    var raiz=document.getElementById('dash'),alvo=document.getElementById('dash-conteudo');if(!raiz)return;
+    var F={};
+    function fmt(v){return Number(v).toLocaleString('pt-BR');}
+    function pct(v,max){return Math.max(0,Math.min(100,Math.round(v/max*100)))+'%';}
+    function semente(){var s=F.ano+F.ter+F.grp,h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h;}
+    function padrao(){return F.ano==='2025'&&F.ter==='todos'&&F.grp==='todos';}
+    function aj(v,k,lim){if(padrao())return v;var d=((semente()*(k+3))%11)-5;v=v+d;return lim?Math.max(0,Math.min(lim,v)):v;}
+    function escala(){var e={todos:1,for:.45,cau:.33,mis:.22}[F.ter];if(F.grp!=='todos')e*=F.ter==='todos'?.25:.5;e*={'2024':.8,'2025':1,'2026':.6}[F.ano];return e;}
+    function sec(sobre,titulo,sub,corpo,extra){return '<section class="dash-sec"><div class="topo-sec"><div><p class="t-sobretitulo">'+sobre+'</p><h2 class="t-h2">'+titulo+'</h2>'+(sub?'<p class="t-corpo-p sec">'+sub+'</p>':'')+'</div>'+(extra||'')+'</div>'+corpo+'</section>';}
+    function card(titulo,sub,corpo,cls){return '<div class="card'+(cls?' '+cls:'')+'"><div><h3 class="t-h4">'+titulo+'</h3>'+(sub?'<p class="t-corpo-p sec">'+sub+'</p>':'')+'</div>'+corpo+'</div>';}
+    var LEG='<div class="d-leg t-legenda sec" aria-label="Legenda"><span class="r-t0"><i class="s-t0"></i>Antes (T0)</span><span class="r-t1"><i class="s-t1"></i>Depois (T1)</span></div>';
+    function barra(rot,v,max,txt,dica,cls,alto){return '<div class="d-linha '+(cls||'')+'" data-dica="'+esc(dica)+'"><span class="t-legenda sec">'+rot+'</span><div class="d-trilho'+(alto?' alto':'')+'"><div class="d-barra '+(cls==='r-t0'?'s-t0':'s-t1')+'" style="width:'+pct(v,max)+'"></div></div><span class="v">'+txt+'</span></div>';}
+    function antesDepois(nome,a,d,max,suf){suf=suf||'';return barra('Antes',a,max,fmt(a)+suf,nome+', antes: '+fmt(a)+suf,'r-t0',true)+barra('Depois',d,max,fmt(d)+suf,nome+', depois: '+fmt(d)+suf,'r-t1',true);}
+    function numeros(a,d){return '<div class="d-ad"><div class="r-t0"><span class="d-sw t-legenda sec"><i class="s-t0"></i>Antes</span><span class="d-num">'+a+'</span></div><svg class="ico r-ambos" style="margin-bottom:12px"><use href="#i-seta"/></svg><div class="r-t1"><span class="d-sw t-legenda sec"><i class="s-t1"></i>Depois</span><span class="d-num">'+d+'</span></div></div>';}
+    function colunas(lista,max,maxw){return '<div class="d-colunas">'+lista.map(function(c){return '<div class="d-col" data-dica="'+esc(c.dica)+'"><span>'+c.txt+'</span><i style="height:'+pct(c.v,max)+';max-width:'+maxw+'px"></i></div>';}).join('')+'</div><div class="d-rotulos t-legenda sec">'+lista.map(function(c){return '<span>'+c.rot+'</span>';}).join('')+'</div>';}
+    function trilhos(lista,max,larg){return '<div style="display:grid;gap:14px">'+lista.map(function(m){return '<div style="display:grid;gap:6px" data-dica="'+esc(m[0]+': '+m[1]+'%')+'"><div style="display:flex;justify-content:space-between;gap:12px"><span class="t-corpo-p">'+m[0]+'</span><span class="t-rotulo-m">'+m[1]+'%</span></div><div class="d-trilho"><div class="d-barra" style="width:'+pct(m[1],max)+'"></div></div></div>';}).join('')+'</div>';}
+    function tabelaColeta(linhas){return '<div class="caixa-tabela"><table class="tabela"><thead><tr><th scope="col">Instrumento</th><th scope="col" class="r-t0">Antes (T0)</th><th scope="col" class="r-t1">Depois (T1)</th><th scope="col">Acompanhamento (T2)</th></tr></thead><tbody>'+linhas.map(function(l){
+      function cel(v,c){return '<td class="'+c+'">'+(v==null?'<span class="t-legenda sec">Não se aplica</span>':'<div style="display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center"><div class="d-trilho" style="height:8px"><div class="d-barra s-ok" style="width:'+v+'%"></div></div><span class="t-legenda">'+v+'%</span></div>')+'</td>';}
+      return '<tr><th scope="row">'+l[0]+'</th>'+cel(l[1],'r-t0')+cel(l[2],'r-t1')+'<td><span class="t-legenda sec">Previsto para 6 meses depois</span></td></tr>';}).join('')+'</tbody></table></div>';}
+    function kpis(l){return '<div class="dash-kpis">'+l.map(function(k){return '<div class="card kpi"><span class="t-rotulo-m sec">'+k[0]+'</span><b>'+k[1]+'</b><span class="t-legenda sec">'+k[2]+'</span></div>';}).join('')+'</div>';}
+    function motivos(){return [['Trabalho ou novo emprego',aj(31,1)],['Distância e custo do transporte',aj(22,2)],['Cuidado de outras crianças',aj(18,3)],['Desinteresse',aj(15,4)],['Mudança de cidade',Math.max(2,aj(8,5))],['Parou de responder',Math.max(2,aj(6,6))]];}
+    var TER={todos:'Fortaleza, Caucaia e Missão Velha',for:'Fortaleza',cau:'Caucaia',mis:'Missão Velha'};
+
+    function primeiraInfancia(){
+      var e=escala(),insc=Math.max(8,Math.round(184*e)),conc=Math.floor(insc*aj(77,1,95)/100),grupos=F.grp!=='todos'?1:Math.max(1,Math.round(6*e));
+      var h='';
+      h+=kpis([['Cuidadores inscritos',insc,'em '+grupos+(grupos>1?' grupos':' grupo')],['Concluíram o grupo',conc,Math.round(conc/insc*100)+'% dos inscritos'],['Frequência média',fmt(Math.round(aj(78,2)/10*10)/10),'de 11 encontros'],['Desistência',aj(18,3,60)+'%','maior entre os encontros 2 e 4'],['Territórios',F.ter==='todos'?3:1,TER[F.ter]]]);
+      var pres=[92,88,85,83,80,78,77,75,76,74,79].map(function(v,i){v=aj(v,i,100);return {v:v,txt:v+'%',rot:String(i+1),dica:'Encontro '+(i+1)+': '+v+'% presentes'};});
+      h+=sec('Participação','Quem vem e quem fica','', '<div class="grade-2">'+card('Presença por encontro','% de cuidadores presentes em cada um dos 11 encontros',colunas(pres,100,28))+card('Motivos de desistência','% das desistências, pelo que as famílias contaram à equipe',trilhos(motivos(),35))+'</div>');
+      var lena=[['Palavras de adultos por hora',1020,1240],['Turnos de conversa por hora',38,47],['Vocalizações da criança por hora',142,168]].map(function(l,i){var a=l[1]+(padrao()?0:aj(0,i)*Math.round(l[1]/50)),d=l[2]+(padrao()?0:aj(0,i+4)*Math.round(l[2]/50));var max=Math.max(a,d)*1.15;return card(l[0],'',antesDepois(l[0],a,d,max)+'<span class="tag tag--salvia r-ambos" style="justify-self:start">'+(d>=a?'+':'')+Math.round((d-a)/a*100)+'% depois dos encontros</span>');});
+      h+=sec('Linguagem em casa · LENA','As conversas aumentaram?','Médias de uma gravação de até 16 horas no domicílio, antes e depois dos encontros','<div class="grade-3">'+lena.join('')+'</div>',LEG);
+      var gr=['Grupo A','Grupo B','Grupo C','Grupo D'];if(F.grp!=='todos')gr=[F.grp];
+      var base={'Grupo A':[57,72],'Grupo B':[60,74],'Grupo C':[55,69],'Grupo D':[58,71]};
+      var kidi='<div style="display:grid;gap:18px">'+gr.map(function(g,i){var a=aj(base[g][0],i,100),d=aj(base[g][1],i+5,100);return '<div class="d-grupo"><span class="t-rotulo-m">'+g+'</span><div style="display:grid;gap:6px">'+barra('Antes',a,100,a+'%',g+', antes: '+a+'% de acertos','r-t0')+barra('Depois',d,100,d+'%',g+', depois: '+d+'% de acertos','r-t1')+'</div></div>';}).join('')+'</div>';
+      var pa=aj(24,1,60),pd=Math.min(pa,aj(19,2,60));
+      h+=sec('Conhecimento e práticas parentais · KIDI, APKAS e PAFAS','O que os cuidadores aprenderam','','<div class="grade-3">'+card('Acertos no questionário de desenvolvimento infantil (KIDI)','% médio de acertos por grupo, antes e depois',kidi,'span-2')+card('Ajustamento familiar (PAFAS)','Escore médio. Quanto menor, melhor.',numeros(pa,pd)+'<span class="tag tag--salvia r-ambos" style="justify-self:start">'+(pd-pa)+' pontos</span>')+'</div>',LEG);
+      var ha=aj(31,1,45),hd=Math.min(45,Math.max(ha,aj(35,2,45)));
+      var ebia=[['Segurança alimentar',aj(45,1)],['Insegurança leve',aj(34,2)],['Insegurança moderada',aj(14,3)],['Insegurança grave',Math.max(1,aj(7,4))]];
+      h+=sec('Ambiente familiar · HOME, RAF e EBIA','Como é a casa das crianças','','<div class="grade-2">'+card('Estímulos em casa (Inventário HOME)','Escore médio de 0 a 45',antesDepois('HOME',ha,hd,45)+'<p class="t-corpo-p sec">Livros e brinquedos em casa (RAF): <strong style="color:var(--cor-text-primary)">'+aj(62,3,100)+'% das famílias</strong> têm ao menos 3 livros infantis.</p>')+card('Segurança alimentar (EBIA)','% das famílias em cada situação, no início do grupo',trilhos(ebia,50))+'</div>',LEG);
+      var nome=[['mar',2.4],['abr',2.7],['mai',3.1],['jun',3.5],['ago',4.2],['set',4.8],['out',5.1],['nov',5.6]].map(function(n,i){var v=Math.max(1,Math.round((n[1]+(padrao()?0:aj(0,i)/10))*10)/10);return {v:v,txt:fmt(v),rot:n[0],dica:n[0]+': nível médio '+fmt(v)};});
+      var aval=function(r,v){return '<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="t-rotulo-m">'+r+'</span><span class="d-num" style="font-size:32px;line-height:40px">'+v+'</span></div>';};
+      h+=sec('Crianças · escrita, INAPI e CogNum','Como as crianças estão se desenvolvendo','','<div class="grade-3">'+card('Escrita do nome próprio','Nível médio da turma, de 1 (garatuja) a 9 (nome completo), mês a mês',colunas(nome,9,40),'span-2')+card('Avaliações aplicadas','Crianças avaliadas no ano','<div style="display:grid;gap:12px">'+aval('INAPI',Math.round(38*e))+aval('CogNum',Math.round(34*e))+aval('Caderneta da Criança',Math.round(51*e))+'</div>')+'</div>');
+      var col=[['Questionário socioeconômico',100,98],['LENA, gravação em casa',96,88],['KIDI e APKAS',98,91],['Inventário HOME',90,82],['PAFAS',94,85],['EBIA',100,90],['Grupos focais',100,100]].map(function(c,i){return [c[0],Math.min(100,aj(c[1],i,100)),Math.min(100,aj(c[2],i+2,100))];});
+      h+=sec('Coleta de dados','Instrumentos aplicados','% dos participantes com o instrumento respondido em cada momento',tabelaColeta(col));
+      return h;
+    }
+
+    function gestacao(){
+      if(F.ano!=='2026')return '<div class="aviso aviso--dica"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Sem grupos de gestação em '+F.ano+'</p><p class="t-corpo-p">O módulo Gestação começou em 2026. Escolha 2026 no filtro de ano.</p></div></div>';
+      var e=escala()/.6,insc=Math.max(6,Math.round(24*e)),conc=Math.floor(insc*aj(83,1,100)/100),h='';
+      h+=kpis([['Gestantes inscritas',insc,F.grp!=='todos'?'em 1 grupo':'em grupos de até 10'],['Concluíram o grupo',conc,Math.round(conc/insc*100)+'% das inscritas'],['Frequência média',fmt(Math.round(aj(42,2)/10*10)/10),'de 5 encontros'],['Desistência',aj(17,3,60)+'%','maior entre os encontros 1 e 2']]);
+      var pres=[95,90,88,86,84].map(function(v,i){v=aj(v,i,100);return {v:v,txt:v+'%',rot:String(i+1),dica:'Encontro '+(i+1)+': '+v+'% presentes'};});
+      h+=sec('Participação','Quem vem e quem fica','', '<div class="grade-2">'+card('Presença por encontro','% de gestantes presentes em cada um dos 5 encontros',colunas(pres,100,40))+card('Motivos de desistência','% das desistências, pelo que as famílias contaram à equipe',trilhos(motivos(),35))+'</div>');
+      var ma=aj(41,1,60),md=Math.max(ma,aj(47,2,60));
+      h+=sec('Módulo Gestação · MFAS-12 e PBQ-12','Vínculo entre mãe e bebê','','<div class="grade-3">'+card('Vínculo na gestação (MFAS-12)','Escore médio de 12 a 60',numeros(ma,md)+'<span class="tag tag--salvia r-ambos" style="justify-self:start">+'+(md-ma)+' pontos</span>')+card('Vínculo após o parto (PBQ-12)','% de mães sem sinais de dificuldade no vínculo','<span class="d-num">'+aj(88,4,100)+'%</span>')+card('Gestantes acompanhadas','Em grupos de até 10, com 5 encontros','<span class="d-num">'+insc+'</span>')+'</div>',LEG);
+      h+=sec('Coleta de dados','Instrumentos aplicados','% das participantes com o instrumento respondido em cada momento',tabelaColeta([['Questionário socioeconômico',100,aj(95,1,100)],['Vínculo na gestação (MFAS-12)',100,aj(88,2,100)],['Vínculo após o parto (PBQ-12)',null,aj(80,3,100)],['Grupos focais',100,100]]));
+      return h;
+    }
+
+    function desenhar(){
+      F={mod:document.getElementById('f-mod').value,ano:document.getElementById('f-ano').value,ter:document.getElementById('f-ter').value,grp:document.getElementById('f-grp').value,mom:document.getElementById('f-mom').value};
+      raiz.classList.toggle('so-t0',F.mom==='t0');raiz.classList.toggle('so-t1',F.mom==='t1');
+      alvo.innerHTML=F.mod==='ges'?gestacao():primeiraInfancia();
+    }
+    raiz.querySelector('.dash-filtros').addEventListener('change',desenhar);
+    // Dica ao passar o mouse
+    var dica=document.createElement('div');dica.className='d-dica';dica.hidden=true;dica.setAttribute('role','tooltip');document.body.appendChild(dica);
+    alvo.addEventListener('mousemove',function(e){var t=e.target.closest('[data-dica]');if(!t){dica.hidden=true;return;}dica.textContent=t.dataset.dica;dica.hidden=false;var x=Math.min(e.clientX+14,window.innerWidth-dica.offsetWidth-8),y=e.clientY+16;if(y+dica.offsetHeight>window.innerHeight-8)y=e.clientY-dica.offsetHeight-12;dica.style.left=x+'px';dica.style.top=y+'px';});
+    alvo.addEventListener('mouseleave',function(){dica.hidden=true;});
+    desenhar();
+  })();
   // Presença (fictícia)
   var PRES=['11111','11101','11111','10110','11111','01100','11011','11111'];
   var tp=document.getElementById('tabela-presenca'), hEnc='';
