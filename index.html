@@ -368,6 +368,7 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
 @media (max-width:560px){.q-pergunta{font-size:26px;line-height:34px}}
 .q-card .ouvir{justify-self:start}
 .opcoes{border:0;margin:0;padding:0;display:grid;gap:var(--espaco-3)}
+textarea.caixa{height:120px;padding:12px 16px;resize:vertical}
 .opcao{display:flex;align-items:center;gap:var(--espaco-4);min-height:64px;padding:var(--espaco-3) var(--espaco-5);border:var(--borda-media) solid var(--cor-border-default);border-radius:var(--raio-lg);background:var(--cor-bg-surface);font:700 20px/26px var(--f-titulo);cursor:pointer}
 .opcao:hover{border-color:var(--cor-border-brand)}
 .opcao input{width:28px;height:28px;accent-color:var(--ouro-800);flex:none;margin:0}
@@ -793,7 +794,7 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
   </div></header>
   <section class="secao branca" style="padding-top:var(--espaco-7)" aria-label="Meus questionários">
     <div class="wrap">
-      <div class="aviso aviso--atencao" style="max-width:820px"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração</p><p class="t-corpo-p">As perguntas são exemplos. Na versão real, elas vêm dos instrumentos aprovados pelo Comitê de Ética.</p></div></div>
+      <div class="aviso aviso--atencao" style="max-width:820px"><svg class="ico"><use href="#i-info"/></svg><div><p class="t-rotulo-g titulo">Demonstração</p><p class="t-corpo-p">As perguntas são as dos instrumentos usados pela equipe. Nada do que você responder é enviado ou guardado.</p></div></div>
       <div class="lista-q" id="lista-q"></div>
     </div>
   </section>
@@ -896,6 +897,7 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
   </div>
 </footer>
 
+<script src="dados.js"></script>
 <script>
 (function(){
   var GRUPOS=[
@@ -971,69 +973,65 @@ a.tag:hover,button.tag:hover{filter:brightness(.96);text-decoration:underline}
   var sessao={participante:false,equipe:false};
   try{var ss=JSON.parse(sessionStorage.getItem('ccc-demo')||'{}');sessao.participante=!!ss.p;sessao.equipe=!!ss.e;}catch(e){}
   function salvaSessao(){try{sessionStorage.setItem('ccc-demo',JSON.stringify({p:sessao.participante,e:sessao.equipe}));}catch(e){}}
-  var ESC_CONC=['Concordo','Discordo','Não sei'], ESC_FREQ=['Nunca','Às vezes','Quase sempre','Sempre'];
-  var QUESTS=[
-    {id:'familia',titulo:'Sobre você e sua família',inst:'questionário socioeconômico',status:'feito',escala:[],perguntas:new Array(12)},
-    {id:'conhecimento',titulo:'O que você sabe sobre o desenvolvimento das crianças',inst:'KIDI e APKAS',status:'pendente',escala:ESC_CONC,perguntas:[
-      'Os bebês aprendem com as conversas mesmo antes de começar a falar.',
-      'Ler livros só faz sentido quando a criança já sabe ler.',
-      'Responder aos sons do bebê ajuda ele a aprender a falar.',
-      'Crianças pequenas aprendem brincando.',
-      'Conversar sobre o que aconteceu ontem ajuda a criança a desenvolver a linguagem.',
-      'Birra é sempre sinal de criança mal-educada.',
-      'Contar os pratos na mesa com a criança já é matemática.',
-      'O cérebro se desenvolve mais rápido nos primeiros anos de vida.']},
-    {id:'rotina',titulo:'A rotina com a criança',inst:'PAFAS e Inventário HOME',status:'pendente',escala:ESC_FREQ,perguntas:[
-      'Converso com a criança enquanto faço as tarefas de casa.',
-      'Leio ou conto histórias para a criança.',
-      'Quando a criança aponta para algo, digo o nome e converso sobre aquilo.',
-      'Aviso a criança o que vai acontecer depois, como banho, comida ou sono.',
-      'Brinco no chão com a criança.',
-      'Quando a criança está com raiva ou triste, ajudo a dar nome ao que ela sente.']},
-    {id:'final',titulo:'Como foi o grupo para você',inst:'avaliação de satisfação',status:'bloqueado',escala:[],perguntas:new Array(6)}
-  ];
+  // Questionários reais (dados.js, gerado do dicionário de variáveis da equipe)
+  var QUESTS=(window.QUESTIONARIOS||[]).map(function(q){return {id:q.id,titulo:q.titulo,inst:q.instrumento,itens:q.itens};});
   var qAtual=null, qIdx=0, respostas={};
   var lista=document.getElementById('lista-q'), qCard=document.getElementById('q-card'), qCont=document.getElementById('q-contagem'), qBarra=document.getElementById('q-barra'), qProg=document.getElementById('q-progresso'), qNota=document.getElementById('q-nota');
   var SVG_SOM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-  function minutos(n){return Math.max(2,Math.round(n*0.5));}
+  function visivel(it){var c=it.se;if(!c)return true;var v=respostas[c.var];if(v==null)return false;if(c.em)return c.em.indexOf(v)>-1;if(c.fora)return c.fora.indexOf(v)<0;return true;}
+  function feita(it){var v=respostas[it.var];return v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);}
+  function vis(q){return q.itens.filter(visivel);}
+  function minutos(n){return Math.max(2,Math.round(n*0.3));}
   function listaQ(){
     lista.innerHTML=QUESTS.map(function(q){
-      var n=q.perguntas.length, feitas=(respostas[q.id]||[]).filter(function(x){return x!=null}).length;
-      var tag=q.status==='feito'?'<span class="tag tag--salvia">Respondido</span>':q.status==='bloqueado'?'<span class="tag tag--areia">Libera no encontro 11</span>':(feitas?'<span class="tag tag--ouro">Em andamento · '+feitas+' de '+n+'</span>':'<span class="tag tag--ouro">Para responder</span>');
-      var acao=q.status==='pendente'?'<a class="botao botao--primario" href="#questionario" data-q="'+q.id+'">'+(feitas?'Continuar':'Responder')+'<svg><use href="#i-seta"/></svg></a>':'';
-      return '<article class="card item-q"><div class="info"><div>'+tag+'</div><h2 class="t-h3">'+esc(q.titulo)+'</h2><p class="t-corpo-p sec">'+n+' perguntas · cerca de '+minutos(n)+' minutos</p></div>'+acao+'</article>';
+      var v=vis(q),n=v.length,f=v.filter(feita).length;
+      var tag=f===0?'<span class="tag tag--ouro">Para responder</span>':f>=n?'<span class="tag tag--salvia">Respondido</span>':'<span class="tag tag--ceu">Em andamento · '+f+' de '+n+'</span>';
+      var acao='<a class="botao '+(f>=n&&n?'botao--contorno':'botao--primario')+'" href="#questionario" data-q="'+q.id+'">'+(f===0?'Responder':f>=n?'Revisar':'Continuar')+'<svg><use href="#i-seta"/></svg></a>';
+      return '<article class="card item-q"><div class="info"><div>'+tag+'</div><h2 class="t-h3">'+esc(q.titulo)+'</h2><p class="t-corpo-p sec">'+q.itens.length+' perguntas · cerca de '+minutos(q.itens.length)+' minutos</p></div>'+acao+'</article>';
     }).join('');
   }
-  lista.addEventListener('click',function(e){var a=e.target.closest('[data-q]');if(!a)return;qAtual=QUESTS.filter(function(q){return q.id===a.dataset.q})[0];var r=respostas[qAtual.id]||[];qIdx=0;while(qIdx<r.length&&r[qIdx]!=null)qIdx++;if(qIdx>=qAtual.perguntas.length)qIdx=0;});
+  lista.addEventListener('click',function(e){var a=e.target.closest('[data-q]');if(!a)return;qAtual=QUESTS.filter(function(q){return q.id===a.dataset.q})[0];var v=vis(qAtual);qIdx=0;while(qIdx<v.length&&feita(v[qIdx]))qIdx++;if(qIdx>=v.length)qIdx=0;});
   function falar(texto){try{if(!('speechSynthesis' in window))return false;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(texto);u.lang='pt-BR';u.rate=0.9;window.speechSynthesis.speak(u);return true;}catch(e){return false;}}
   function mostraPergunta(){
-    var q=qAtual,n=q.perguntas.length;
+    var v=vis(qAtual),n=v.length;
     if(qIdx>=n){fimQ();return;}
-    var sel=(respostas[q.id]||[])[qIdx];
+    var it=v[qIdx], val=respostas[it.var], corpo='';
     qCont.textContent='Pergunta '+(qIdx+1)+' de '+n;
     qBarra.style.width=Math.round(qIdx/n*100)+'%';qProg.setAttribute('aria-valuenow',String(Math.round(qIdx/n*100)));
-    qCard.innerHTML='<p class="t-sobretitulo">'+esc(q.titulo)+'</p>'+
-      '<h1 class="q-pergunta" id="q-pergunta" tabindex="-1">'+esc(q.perguntas[qIdx])+'</h1>'+
-      '<button class="botao botao--contorno ouvir" type="button" id="q-ouvir">'+SVG_SOM+'Ouvir a pergunta</button>'+
-      '<fieldset class="opcoes"><legend class="sr">Escolha uma resposta</legend>'+q.escala.map(function(op,i){return '<label class="opcao"><input type="radio" name="resposta" value="'+i+'"'+(sel===i?' checked':'')+'><span>'+esc(op)+'</span></label>';}).join('')+'</fieldset>'+
-      '<p class="t-corpo-p" id="q-aviso" role="alert" style="color:var(--cor-text-danger)" hidden>Escolha uma resposta para continuar.</p>'+
-      '<div class="q-nav"><button class="botao botao--texto" type="button" id="q-voltar"'+(qIdx===0?' disabled':'')+'>Voltar</button><button class="botao botao--grande botao--primario" type="button" id="q-proxima">'+(qIdx===n-1?'Enviar respostas':'Próxima')+'<svg><use href="#i-seta"/></svg></button></div>';
-    qNota.textContent='Pergunta de exemplo, inspirada no '+q.inst+'. Na versão real, as perguntas vêm do instrumento validado.';
+    if(it.tipo==='texto'){corpo='<div class="campo"><label for="resp-texto">Sua resposta</label><textarea class="caixa" id="resp-texto">'+esc(val||'')+'</textarea></div>';}
+    else{var tp=it.tipo==='multipla'?'checkbox':'radio';
+      corpo=(it.tipo==='multipla'?'<p class="t-corpo-p sec">Pode marcar mais de uma.</p>':'')+'<fieldset class="opcoes"><legend class="sr">Escolha '+(it.tipo==='multipla'?'uma ou mais respostas':'uma resposta')+'</legend>'+it.opcoes.map(function(o){var m=Array.isArray(val)?val.indexOf(o.cod)>-1:val===o.cod;return '<label class="opcao"><input type="'+tp+'" name="resposta" value="'+o.cod+'"'+(m?' checked':'')+'><span>'+esc(o.txt)+'</span></label>';}).join('')+'</fieldset>';}
+    qCard.innerHTML='<p class="t-sobretitulo">'+esc(qAtual.titulo)+'</p>'+
+      (it.instrucao?'<p class="t-corpo-m sec">'+esc(it.instrucao)+'</p>':'')+
+      '<h1 class="q-pergunta" id="q-pergunta" tabindex="-1">'+esc(it.texto)+'</h1>'+
+      '<button class="botao botao--contorno ouvir" type="button" id="q-ouvir">'+SVG_SOM+'Ouvir a pergunta</button>'+corpo+
+      '<p class="t-corpo-p" id="q-aviso" role="alert" style="color:var(--cor-text-danger)" hidden>Escolha uma resposta ou toque em "Pular".</p>'+
+      '<div class="q-nav"><button class="botao botao--texto" type="button" id="q-voltar"'+(qIdx===0?' disabled':'')+'>Voltar</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="botao botao--texto" type="button" id="q-pular">Pular</button><button class="botao botao--grande botao--primario" type="button" id="q-proxima">'+(qIdx===n-1?'Enviar respostas':'Próxima')+'<svg><use href="#i-seta"/></svg></button></div></div>';
+    qNota.textContent=qAtual.inst+' · perguntas do instrumento usado pela equipe.';
     var h=document.getElementById('q-pergunta');if(h)h.focus({preventScroll:true});
   }
   function fimQ(){
-    qAtual.status='feito';qBarra.style.width='100%';qProg.setAttribute('aria-valuenow','100');qCont.textContent='Concluído';
+    qBarra.style.width='100%';qProg.setAttribute('aria-valuenow','100');qCont.textContent='Concluído';
     qCard.innerHTML='<div class="fim-q"><span class="selo"><svg class="ico" style="width:40px;height:40px;color:inherit"><use href="#i-check"/></svg></span><h1 class="q-pergunta" id="q-pergunta" tabindex="-1">Obrigada por responder!</h1><p class="t-corpo-g sec">Suas respostas vão ajudar a equipe a melhorar os encontros. Na demonstração, nada foi enviado.</p><a class="botao botao--grande botao--primario" href="#participante">Voltar aos questionários</a></div>';
     qNota.textContent='';var h=document.getElementById('q-pergunta');if(h)h.focus({preventScroll:true});
   }
+  qCard.addEventListener('change',function(e){
+    var it=vis(qAtual)[qIdx];if(!it||!it.exclusivas||e.target.name!=='resposta')return;
+    var c=Number(e.target.value),bx=[].slice.call(qCard.querySelectorAll('input[name="resposta"]'));
+    if(e.target.checked&&it.exclusivas.indexOf(c)>-1)bx.forEach(function(b){if(b!==e.target)b.checked=false;});
+    else if(e.target.checked)bx.forEach(function(b){if(it.exclusivas.indexOf(Number(b.value))>-1)b.checked=false;});
+  });
   qCard.addEventListener('click',function(e){
-    if(!qAtual)return;
-    if(e.target.closest('#q-ouvir')){var b=e.target.closest('#q-ouvir');if(!falar(qAtual.perguntas[qIdx]+'. As opções são: '+qAtual.escala.join(', ')+'.')){b.disabled=true;b.lastChild.textContent='Áudio indisponível neste navegador';}return;}
+    if(!qAtual)return;var it=vis(qAtual)[qIdx];if(!it)return;
+    if(e.target.closest('#q-ouvir')){var b=e.target.closest('#q-ouvir');var t=(it.instrucao?it.instrucao+' ':'')+it.texto+(it.opcoes&&it.opcoes.length?'. As opções são: '+it.opcoes.map(function(o){return o.txt}).join('; ')+'.':'');if(!falar(t)){b.disabled=true;b.lastChild.textContent='Áudio indisponível neste navegador';}return;}
     if(e.target.closest('#q-voltar')){if(qIdx>0){qIdx--;mostraPergunta();}return;}
+    if(e.target.closest('#q-pular')){delete respostas[it.var];qIdx++;mostraPergunta();return;}
     if(e.target.closest('#q-proxima')){
-      var marcado=qCard.querySelector('input[name="resposta"]:checked');
-      if(!marcado){document.getElementById('q-aviso').hidden=false;return;}
-      (respostas[qAtual.id]=respostas[qAtual.id]||[])[qIdx]=Number(marcado.value);
+      var r;
+      if(it.tipo==='texto'){r=document.getElementById('resp-texto').value.trim()||null;}
+      else{var m=[].slice.call(qCard.querySelectorAll('input[name="resposta"]:checked')).map(function(i){return Number(i.value)});r=it.tipo==='multipla'?(m.length?m:null):(m.length?m[0]:null);
+        if(r==null){document.getElementById('q-aviso').hidden=false;return;}}
+      if(r==null)delete respostas[it.var];else respostas[it.var]=r;
       qIdx++;mostraPergunta();
     }
   });
