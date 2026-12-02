@@ -18,7 +18,8 @@ Um arquivo, quatro páginas (trocadas pelo `#` do endereço):
 
 - `#inicio`: apresentação, os dois módulos (Gestação e Primeira infância), como funciona (componentes Progresso e Card de encontro), números com fonte, citação, quem apoia e perguntas frequentes.
 - `#sobre`: para quem, onde e como, teoria da mudança, os encontros dos dois módulos, linha do tempo curva (2020 a 2026, com os 9 grupos) e equipe.
-- `#pesquisa`: estudos do CAEN/UFC, projetos de pesquisa e materiais.
+- `#projetos`: os dois projetos em destaque (Gestação e Primeira infância).
+- `#pesquisa`: estudos do CAEN/UFC, com os textos integrais em PDF (pasta `artigos/`), que abrem num leitor dentro do site ou em outra aba; projetos de pesquisa e materiais. Os PDFs vêm do modelo LaTeX em `textos-academicos`.
 - `#parceiros`: IPREDE como parceiro institucional, universidades, fomento e territórios.
 - `#entrar`, `#participante`, `#questionario` e `#equipe`: **demonstração** da área restrita. O participante entra com código e senha, vê os questionários e responde um por tela (com áudio). A equipe entra com e-mail e código e abre direto no painel de acompanhamento (o mesmo aprovado, com filtros de módulo, ano, território, grupo e momento da coleta). Depois vêm resumo, presença, coleta (com escores calculados), dados e permissões. Nada é enviado nem salvo: os dados ficam só na memória do navegador. As perguntas são as dos instrumentos da equipe (`dados.js`, gerado do dicionário de variáveis no repositório privado questionarios-teste).
 
